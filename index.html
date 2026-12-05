@@ -13,7 +13,7 @@
   <title>Pupper on a Skateboard</title>
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
 </head>
@@ -28,12 +28,13 @@
             <h1 class="title is-1 publication-title">Pupper on a Skateboard</h1>
             <div class="is-size-5 publication-authors">
               <span class="author-block">
-                <a href="https://ethanlai.com">Ethan Lai</a><sup>*</sup>,</span>
+                <a href="https://www.linkedin.com/in/ethanlai29">Ethan Lai</a><sup>*</sup>,</span>
               <span class="author-block">
-                <a href="https://github.com/AlexanderRMT">Alex Magdaleno</a><sup>*</sup>,</span>
+                <a href="https://www.linkedin.com/in/alexander-magdaleno/">Alex Magdaleno</a><sup>*</sup>,</span>
               <span class="author-block">
-                <a href="https://github.com/Donglomur">Nicholas Lu</a>,</span>
-              <span class="author-block">Cami Yen</span>
+                <a href="https://www.linkedin.com/in/nicholas-lu-b11a8a283/">Nicholas Lu</a>,</span>
+              <span class="author-block">
+                <a href="https://www.linkedin.com/in/camilla-yen/">Cami Yen</a></span>
             </div>
 
             <div class="is-size-5 publication-authors">
@@ -101,6 +102,9 @@
 
       <div class="columns is-centered">
         <div class="column is-four-fifths">
+          <img src="./static/images/teaser.png"
+            alt="Five frames of the real robot: standing beside the board, front foot on the deck, stepping in, mounted, and riding."
+            style="max-width: 100%;">
           <p>
             <span class="dnerf">Pupper on a Skateboard</span> enables a quadruped robot to walk up to a skateboard,
             mount it, and ride and steer it across carpet and hard floors, using only proprioception and policies
@@ -223,6 +227,11 @@
       <div class="columns is-centered">
         <div class="column is-four-fifths">
           <h2 class="title is-3 has-text-centered">Method</h2>
+          <img src="./static/images/method_mount.png"
+            alt="Four simulation frames of the mounting motion at 2, 4, 6 and 15 seconds." style="max-width: 100%;">
+          <img src="./static/images/method_ride.png"
+            alt="Three simulation frames of the riding policy carving left at 3, 6 and 9 seconds."
+            style="max-width: 100%; margin-bottom: 1rem;">
           <div class="content has-text-justified">
             <p>
               The system consists of a modified skateboard, a riding policy and a mounting policy. The board is a
@@ -237,49 +246,10 @@
               episodes end mounted. For sim-to-real transfer, each simulated board draws its own wheel drag, friction,
               deck height, truck stiffness, motor gains, sensor noise, latency and start placement. The policies are
               exported to the robot's onboard controller, one per gamepad button: walk up, mount and ride.
+              In simulation the riding policy turns more than 300 degrees in 20 seconds in either direction, and the
+              learned corrections raise the mount success rate from 0 of 16 to 16 of 16 under six times the nominal
+              wheel drag.
             </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="columns is-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3 has-text-centered">Results</h2>
-          <div class="table-container">
-            <table class="table is-fullwidth">
-              <thead>
-                <tr>
-                  <th>Test</th>
-                  <th>Result</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Real robot, gamepad control</td>
-                  <td>Rides and steers in both directions on thin carpet tiles and on a polished hard floor</td>
-                </tr>
-                <tr>
-                  <td>Simulation: 16 boards, 20&nbsp;s straight at 0.3&nbsp;m/s</td>
-                  <td>No resets; mean heading change +0.5&deg;</td>
-                </tr>
-                <tr>
-                  <td>Simulation: 20&nbsp;s at half stick</td>
-                  <td>Turns +313&deg; and &minus;316&deg;</td>
-                </tr>
-                <tr>
-                  <td>Mount in simulation, caster trailing</td>
-                  <td>16 of 16</td>
-                </tr>
-                <tr>
-                  <td>Mount with 6&times; wheel drag</td>
-                  <td>16 of 16 with learned corrections; 0 of 16 with reference playback</td>
-                </tr>
-                <tr>
-                  <td>Mount, then ride</td>
-                  <td>13 of 16</td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </div>
       </div>
@@ -292,11 +262,10 @@
               <figure class="image is-128x128 team-photo">
                 <img class="is-rounded" src="./static/images/ethan.jpg" alt="Ethan Lai">
               </figure>
-              <p class="team-name"><a href="https://ethanlai.com">Ethan Lai</a></p>
+              <p class="team-name"><a href="https://www.linkedin.com/in/ethanlai29">Ethan Lai</a></p>
               <p class="team-links">
-                <a href="https://ethanlai.com" aria-label="Ethan Lai's website"><i class="fas fa-globe"></i></a>
-                <a href="https://linkedin.com/in/ethanlai29" aria-label="Ethan Lai on LinkedIn"><i
-                    class="fab fa-linkedin"></i></a>
+                <a href="https://ethanlai.com" aria-label="Ethan Lai website"><i class="fas fa-globe"></i></a>
+                <a href="https://www.linkedin.com/in/ethanlai29" aria-label="Ethan Lai on LinkedIn"><i class="fab fa-linkedin"></i></a>
                 <a href="https://github.com/lai-ethan" aria-label="Ethan Lai on GitHub"><i class="fab fa-github"></i></a>
               </p>
             </div>
@@ -304,27 +273,30 @@
               <figure class="image is-128x128 team-photo">
                 <span class="team-initials">AM</span>
               </figure>
-              <p class="team-name"><a href="https://github.com/AlexanderRMT">Alex Magdaleno</a></p>
+              <p class="team-name"><a href="https://www.linkedin.com/in/alexander-magdaleno/">Alex Magdaleno</a></p>
               <p class="team-links">
-                <a href="https://github.com/AlexanderRMT" aria-label="Alex Magdaleno on GitHub"><i
-                    class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/alexander-magdaleno/" aria-label="Alex Magdaleno on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/AlexanderRMT" aria-label="Alex Magdaleno on GitHub"><i class="fab fa-github"></i></a>
               </p>
             </div>
             <div class="column is-3-tablet is-half-mobile team-member">
               <figure class="image is-128x128 team-photo">
                 <span class="team-initials">NL</span>
               </figure>
-              <p class="team-name"><a href="https://github.com/Donglomur">Nicholas Lu</a></p>
+              <p class="team-name"><a href="https://www.linkedin.com/in/nicholas-lu-b11a8a283/">Nicholas Lu</a></p>
               <p class="team-links">
-                <a href="https://github.com/Donglomur" aria-label="Nicholas Lu on GitHub"><i
-                    class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/nicholas-lu-b11a8a283/" aria-label="Nicholas Lu on LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Donglomur" aria-label="Nicholas Lu on GitHub"><i class="fab fa-github"></i></a>
               </p>
             </div>
             <div class="column is-3-tablet is-half-mobile team-member">
               <figure class="image is-128x128 team-photo">
                 <span class="team-initials">CY</span>
               </figure>
-              <p class="team-name">Cami Yen</p>
+              <p class="team-name"><a href="https://www.linkedin.com/in/camilla-yen/">Cami Yen</a></p>
+              <p class="team-links">
+                <a href="https://www.linkedin.com/in/camilla-yen/" aria-label="Cami Yen on LinkedIn"><i class="fab fa-linkedin"></i></a>
+              </p>
             </div>
           </div>
         </div>
