@@ -1,275 +1,366 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
+  <meta name="description"
+    content="Pupper on a Skateboard: a quadruped robot that walks up to a skateboard, mounts it, and rides and steers it with policies trained in simulation.">
+  <meta name="keywords" content="Quadruped, Skateboard, Reinforcement Learning, Sim-to-Real, Pupper, Robot Learning">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pupper on a Skateboard</title>
-  <meta name="description" content="A Pupper v3 quadruped walks up to a skateboard, mounts it, and rides and steers it with policies trained entirely in simulation. Stanford CS 123 final project.">
   <meta property="og:title" content="Pupper on a Skateboard">
-  <meta property="og:description" content="A quadruped that mounts, rides and steers a skateboard it cannot see. Stanford CS 123 final project.">
-  <meta property="og:image" content="static/images/poster_mount_ride.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Castoro:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/index.css">
+  <meta property="og:description" content="A quadruped robot that mounts, rides and steers a skateboard.">
+  <meta property="og:image" content="https://lai-ethan.github.io/pupper-skateboard/static/images/poster_mount_ride.jpg">
+  <title>Pupper on a Skateboard</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
 </head>
+
 <body>
 
-<header class="hero">
-  <div class="container narrow">
-    <p class="eyebrow">Stanford CS 123 &middot; Final Project &middot; Fall 2026</p>
-    <h1 class="title">Pupper on a Skateboard</h1>
-    <p class="subtitle">A quadruped that walks up to a skateboard, climbs on, and rides and steers it, without ever seeing the board.</p>
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Pupper on a Skateboard</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://ethanlai.com">Ethan Lai</a><sup>*</sup>,</span>
+              <span class="author-block">
+                <a href="https://github.com/AlexanderRMT">Alex Magdaleno</a><sup>*</sup>,</span>
+              <span class="author-block">
+                <a href="https://github.com/Donglomur">Nicholas Lu</a>,</span>
+              <span class="author-block">Cami Yen</span>
+            </div>
 
-    <p class="authors">
-      <a href="https://ethanlai.com">Ethan Lai</a><sup>*</sup>,
-      <a href="#team">Alex Magdaleno</a><sup>*</sup>,
-      <a href="#team">Nicholas Lu</a>,
-      <a href="#team">Cami Yen</a>
-    </p>
-    <p class="affiliation">Team 9, Stanford University &nbsp;&middot;&nbsp; <sup>*</sup>Main contributors</p>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Stanford University</span>
+            </div>
+            <div class="is-size-6 publication-authors">
+              <span class="author-block"><sup>*</sup>Main contributors</span>
+            </div>
 
-    <nav class="buttons" aria-label="Project links">
-      <a class="button" href="https://github.com/lai-ethan/cs123_skateboard_pupper">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
-        Code
-      </a>
-      <a class="button" href="https://github.com/lai-ethan/cs123_skateboard_pupper/blob/main/skateboard/TECHNICAL_APPENDIX.md">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1h7l3 3v11H3V1zm6.5 1H4v12h8V4.5H9.5V2zM5.5 7h5v1h-5V7zm0 2.5h5v1h-5v-1zm0 2.5h3.5v1H5.5v-1z"/></svg>
-        Technical appendix
-      </a>
-      <a class="button" href="#demo">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5-9-5.5z"/></svg>
-        Demo videos
-      </a>
-    </nav>
-  </div>
-</header>
-
-<section class="teaser" id="demo">
-  <div class="container">
-    <div class="pair">
-      <figure>
-        <video autoplay muted loop playsinline controls preload="metadata" poster="static/images/poster_mount_ride.jpg">
-          <source src="static/videos/real_mount_ride.mp4" type="video/mp4">
-        </video>
-        <figcaption><strong>Mount, then ride.</strong> Pupper steps onto the board by itself and pushes off. Real robot, real time.</figcaption>
-      </figure>
-      <figure>
-        <video autoplay muted loop playsinline controls preload="metadata" poster="static/images/poster_carpet.jpg">
-          <source src="static/videos/real_carpet_to_floor.mp4" type="video/mp4">
-        </video>
-        <figcaption><strong>Carpet to hard floor.</strong> One policy rides both surfaces and steers out into the hallway.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container narrow">
-    <h2>Overview</h2>
-    <p>
-      We taught a Pupper v3, a 3&nbsp;kg quadruped, to use a skateboard. It walks up beside the board, steps on, and rides in a
-      <em>split stance</em>: the left feet stand on the deck and the right feet push on the floor, the way a person kicks a scooter.
-      It steers by leaning.
-    </p>
-    <p>
-      The board is passive and unsensed. It has no motor, and the robot has no camera and no measurement of where the board is.
-      The policy only feels its own body: an IMU and twelve joint encoders. From that alone it has to push, balance and steer
-      an object that rolls freely under two of its feet.
-    </p>
-    <p>
-      Both controllers were trained with reinforcement learning (PPO) entirely in simulation, across 4,096 simulated robots at once,
-      and run on the real robot with no fine-tuning.
-    </p>
-
-    <ul class="stats">
-      <li><span class="num">0</span><span class="label">sensors on the board</span></li>
-      <li><span class="num">4,096</span><span class="label">robots trained in parallel</span></li>
-      <li><span class="num">50&nbsp;Hz</span><span class="label">control, 12 joint targets</span></li>
-      <li><span class="num">2</span><span class="label">floors: carpet and polished concrete</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section alt">
-  <div class="container">
-    <h2 class="centered">Steering by leaning</h2>
-    <p class="lede centered">
-      The same policy takes a speed and a turn command from the gamepad. To turn, it leans the deck and the board carves.
-      Clips are from the simulator the policy was trained in.
-    </p>
-    <div class="grid three">
-      <figure>
-        <video autoplay muted loop playsinline preload="metadata"><source src="static/videos/split_caster1_v19_left_0.5.mp4" type="video/mp4"></video>
-        <figcaption>Carving left</figcaption>
-      </figure>
-      <figure>
-        <video autoplay muted loop playsinline preload="metadata"><source src="static/videos/split_caster1_v19_straight_0.3ms.mp4" type="video/mp4"></video>
-        <figcaption>Straight at 0.3&nbsp;m/s</figcaption>
-      </figure>
-      <figure>
-        <video autoplay muted loop playsinline preload="metadata"><source src="static/videos/split_caster1_v19_right_0.5.mp4" type="video/mp4"></video>
-        <figcaption>Carving right</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container narrow">
-    <h2>How it works</h2>
-
-    <h3>Split stance</h3>
-    <p>
-      Standing with all four feet on the deck leaves nothing to push with. Stepping on and off the board each stride is
-      unstable for a robot this small. So the left feet stay planted on the deck and the right legs do all the pushing.
-    </p>
-
-    <h3>A board the robot can turn</h3>
-    <p>
-      Skateboard trucks turn when the deck leans, and a 3&nbsp;kg rider barely leans it: on the stock trucks our simulated board
-      turned at only 0.01 to 0.06&nbsp;rad/s. We replaced the front truck with a single swivel caster on a 3D-printed adapter and
-      kept the rear truck loose. Now a small lean steers the rear and the caster follows. We modelled the rebuilt board in
-      simulation and retrained on it.
-    </p>
-
-    <h3>Riding policy</h3>
-    <p>
-      One neural network maps the last 20 timesteps of body sensing and the gamepad command to 12 joint targets, 50 times a second.
-      Its reward pays for the board moving at the commanded speed and turn rate, for keeping the feet on the deck and the board
-      under the body, and for real pushing strides, with small penalties for jerky or high-torque motion.
-      During training a critic sees the board's true state; the policy that runs on the robot never does.
-    </p>
-
-    <h3>Mounting</h3>
-    <p>
-      Climbing on was the hardest part. The board rolls away the moment a foot loads it. We designed a 15-second reference motion
-      (front left foot onto the deck, right feet step in, back left foot up) and trained a tracking policy that starts as an
-      exact copy of it and learns corrections on top. In simulation the corrections take the mount from 0 of 16 to 16 of 16
-      on a draggy floor and on weaker motors.
-    </p>
-    <figure class="wide">
-      <video autoplay muted loop playsinline controls preload="metadata"><source src="static/videos/split_caster1_mount_corrected_v1.mp4" type="video/mp4"></video>
-      <figcaption>The mount in simulation: a scripted motion plus learned corrections.</figcaption>
-    </figure>
-
-    <h3>Sim to real</h3>
-    <p>
-      Every simulated board is different. We randomise wheel drag from hard floor to carpet, foot and deck grip, deck height,
-      truck stiffness, motor strength, sensor delay, where the robot is placed, and shoves. A policy that survives all of
-      those treats the real board as one more sample.
-    </p>
-  </div>
-</section>
-
-<section class="section alt">
-  <div class="container">
-    <h2 class="centered">How we got here</h2>
-    <p class="lede centered">Four stages in simulation, from standing still to carving.</p>
-    <div class="grid four">
-      <figure>
-        <video autoplay muted loop playsinline preload="metadata"><source src="static/videos/centred_balance_v2.mp4" type="video/mp4"></video>
-        <figcaption><strong>1. Balance.</strong> All four feet on the deck.</figcaption>
-      </figure>
-      <figure>
-        <video autoplay muted loop playsinline preload="metadata"><source src="static/videos/split_ride_v0_0.4ms.mp4" type="video/mp4"></video>
-        <figcaption><strong>2. First push.</strong> The first split-stance ride. It moves, badly.</figcaption>
-      </figure>
-      <figure>
-        <video autoplay muted loop playsinline preload="metadata"><source src="static/videos/split_ride_v7_0.3ms.mp4" type="video/mp4"></video>
-        <figcaption><strong>3. Straight line.</strong> Version 7 rides steadily on the stock trucks.</figcaption>
-      </figure>
-      <figure>
-        <video autoplay muted loop playsinline preload="metadata"><source src="static/videos/split_steer_v2_carve_left_0.3ms.mp4" type="video/mp4"></video>
-        <figcaption><strong>4. Carving.</strong> Steering works, but the stock trucks turn too little. That led to the caster.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container narrow">
-    <h2>Results</h2>
-    <table>
-      <thead><tr><th>Test</th><th>Result</th></tr></thead>
-      <tbody>
-        <tr><td>Real robot, gamepad control</td><td>Rides and steers both ways on thin carpet tiles and on a polished hard floor</td></tr>
-        <tr><td>Simulation, 16 boards, 20&nbsp;s straight at 0.3&nbsp;m/s</td><td>No falls; heading held within a few degrees</td></tr>
-        <tr><td>Simulation, 20&nbsp;s at half stick</td><td>Turns about 310&deg; in either direction</td></tr>
-        <tr><td>Mount in simulation, caster trailing</td><td>16 of 16</td></tr>
-        <tr><td>Mount on a draggy floor (6&times; wheel drag)</td><td>16 of 16 with learned corrections; 0 of 16 with the scripted motion alone</td></tr>
-        <tr><td>Mount, then ride</td><td>13 of 16 mount and ride away</td></tr>
-      </tbody>
-    </table>
-    <p class="note">
-      Simulation numbers use the deterministic policy with sensor noise and latency on. Full tables, the reward function,
-      and what did not work are in the
-      <a href="https://github.com/lai-ethan/cs123_skateboard_pupper/blob/main/skateboard/TECHNICAL_APPENDIX.md">technical appendix</a>.
-    </p>
-  </div>
-</section>
-
-<section class="section alt" id="team">
-  <div class="container">
-    <h2 class="centered">Team</h2>
-    <div class="team">
-      <div class="member">
-        <div class="avatar"><img src="static/images/ethan.jpg" alt="Ethan Lai" width="112" height="112"></div>
-        <p class="name">Ethan Lai</p>
-        <p class="role">Main contributor</p>
-        <p class="links"><a class="icon" href="https://ethanlai.com" aria-label="Ethan Lai's website" title="Ethan Lai's website"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M8 1.2a6.800 6.800 0 1 0 0 13.600A6.800 6.800 0 0 0 8 1.200zM1.200 8h13.600M8 1.200c1.900 2 2.800 4.300 2.800 6.800s-.9 4.800-2.800 6.800C6.100 12.800 5.200 10.500 5.200 8s.9-4.800 2.800-6.800z"/></svg></a><a class="icon" href="https://linkedin.com/in/ethanlai29" aria-label="Ethan Lai on LinkedIn" title="Ethan Lai on LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.5 0A1.5 1.5 0 0 0 0 1.5v13A1.5 1.5 0 0 0 1.5 16h13a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 14.500 0h-13zM4.9 13.4H2.6V6.2h2.300v7.200zM3.750 5.200a1.330 1.330 0 1 1 0-2.660 1.330 1.330 0 0 1 0 2.660zm9.650 8.200h-2.300V9.900c0-.84-.02-1.910-1.170-1.910-1.170 0-1.350.91-1.350 1.850v3.560H6.300V6.200h2.200v.98h.03c.31-.58 1.060-1.190 2.180-1.190 2.330 0 2.760 1.530 2.760 3.530v3.880z"/></svg></a><a class="icon" href="https://github.com/lai-ethan" aria-label="Ethan Lai on GitHub" title="Ethan Lai on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a></p>
-      </div>
-      <div class="member">
-        <div class="avatar" aria-hidden="true">AM</div>
-        <p class="name">Alex Magdaleno</p>
-        <p class="role">Main contributor</p>
-        <p class="links"><a class="icon" href="https://github.com/AlexanderRMT" aria-label="Alex Magdaleno on GitHub" title="Alex Magdaleno on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a></p>
-      </div>
-      <div class="member">
-        <div class="avatar" aria-hidden="true">NL</div>
-        <p class="name">Nicholas Lu</p>
-        <p class="links"><a class="icon" href="https://github.com/Donglomur" aria-label="Nicholas Lu on GitHub" title="Nicholas Lu on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a></p>
-      </div>
-      <div class="member">
-        <div class="avatar" aria-hidden="true">CY</div>
-        <p class="name">Cami Yen</p>
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://github.com/lai-ethan/cs123_skateboard_pupper"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/lai-ethan/cs123_skateboard_pupper/blob/main/skateboard/TECHNICAL_APPENDIX.md"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-lines"></i></span>
+                    <span>Technical Appendix</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/lai-ethan/cs123_skateboard_pupper/tree/main/skateboard/policies"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-microchip"></i></span>
+                    <span>Policies</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="container narrow">
-    <h2>Acknowledgments</h2>
-    <p>
-      Thanks to the CS 123 teaching staff, and to our TA JC Hu, for the robots, the course software and advice throughout the quarter.
-      The simulation is built on the course's fork of <a href="https://github.com/mujocolab/mjlab">mjlab</a> and
-      <a href="https://github.com/google-deepmind/mujoco_warp">MuJoCo Warp</a>. Our skateboard model follows the structure
-      described in HUSKY (<a href="https://arxiv.org/abs/2602.03205">Han et al.</a>); no code from that work is used.
-    </p>
-  </div>
-</section>
 
-<footer>
-  <div class="container narrow">
-    <p>Pupper on a Skateboard &middot; Stanford CS 123, Fall 2026 &middot; <a href="https://github.com/lai-ethan/cs123_skateboard_pupper">Source</a></p>
-  </div>
-</footer>
+  <section class="section teaser-section">
+    <div class="container is-max-desktop">
 
-<script>
-  // Play looping clips only while they are on screen.
-  (function () {
-    var vids = document.querySelectorAll('video[autoplay]');
-    if (!('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.play().catch(function () {}); }
-        else { e.target.pause(); }
-      });
-    }, { threshold: 0.25 });
-    vids.forEach(function (v) { io.observe(v); });
-  })();
-</script>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths has-text-centered">
+          <div class="columns is-multiline is-centered">
+            <div class="column is-half-tablet is-full-mobile">
+              <video class="portrait-video" playsinline autoplay muted loop controls
+                poster="./static/images/poster_mount_ride.jpg">
+                <source src="./static/videos/real_mount_ride.mp4" type="video/mp4">
+              </video>
+              <b>Mount -> Ride</b>
+            </div>
+            <div class="column is-half-tablet is-full-mobile">
+              <video class="portrait-video" playsinline autoplay muted loop controls
+                poster="./static/images/poster_carpet.jpg">
+                <source src="./static/videos/real_carpet_to_floor.mp4" type="video/mp4">
+              </video>
+              <b>Carpet -> Hard Floor</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <p>
+            <span class="dnerf">Pupper on a Skateboard</span> enables a quadruped robot to walk up to a skateboard,
+            mount it, and ride and steer it across carpet and hard floors, using only proprioception and policies
+            trained entirely in simulation.
+          </p>
+        </div>
+      </div>
+
+      <!-- Abstract. -->
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Riding a skateboard requires a legged robot to control an object that it does not actuate: the board
+              rolls freely, tips when it is loaded off-centre, and turns only when the rider leans. This project
+              introduces <span class="dnerf">Pupper on a Skateboard</span>, a system in which a Pupper quadruped walks
+              up to a mini cruiser skateboard, mounts it, and rides and steers it under gamepad control. The robot
+              rides in a split stance, with its left feet on the deck and its right feet pushing on the floor, and
+              steers by leaning the deck. The robot does not observe the board: the policies receive only an IMU and
+              twelve joint encoders. Our approach addresses two challenges, riding and mounting, with two controllers
+              trained with PPO in a GPU-parallel simulation of the board as built. The riding policy maps a history of
+              proprioceptive observations and a speed and turn command to joint targets at 50&nbsp;Hz. The mounting
+              policy is initialised to reproduce a designed 15-second reference motion and learns corrections on top
+              of it. Because a 3&nbsp;kg rider barely leans stock skateboard trucks, we replace the front truck with a
+              single swivel caster and retrain on a model of the modified board. With domain randomisation over wheel
+              drag, friction, deck height, truck stiffness, motor gains and latency, the policies transfer to the
+              real robot without fine-tuning. Real-world experiments show that
+              <span class="dnerf">Pupper on a Skateboard</span> rides and steers in both directions on carpet and on a
+              polished hard floor. All code and policies are open-sourced.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!--/ Abstract. -->
+
+      <div class="columns is-centered">
+        <div class="column is-four-fifths has-text-centered">
+          <h2 class="title is-3">Steering</h2>
+          <div class="columns is-multiline is-centered">
+            <div class="column is-half-tablet is-full-mobile">
+              <div class="publication-video">
+                <video playsinline autoplay muted loop controls>
+                  <source src="./static/videos/split_caster1_v19_left_0.5.mp4" type="video/mp4">
+                </video>
+              </div>
+              <b>Carve Left</b>
+            </div>
+            <div class="column is-half-tablet is-full-mobile">
+              <div class="publication-video">
+                <video playsinline autoplay muted loop controls>
+                  <source src="./static/videos/split_caster1_v19_right_0.5.mp4" type="video/mp4">
+                </video>
+              </div>
+              <b>Carve Right</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 has-text-centered">Mounting</h2>
+          <div class="publication-video">
+            <video playsinline autoplay muted loop controls>
+              <source src="./static/videos/split_caster1_mount_corrected_v1.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="content has-text-justified">
+            <p>
+              The mounting policy tracks a designed reference motion that places the front left foot on the deck,
+              steps the right feet in, and then places the back left foot. The policy is initialised to reproduce
+              the reference and learns corrections that keep the mount successful when the board rolls or the motors
+              are weaker than nominal.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-four-fifths has-text-centered">
+          <h2 class="title is-3">Development Stages</h2>
+          <div class="columns is-multiline is-centered">
+            <div class="column is-half-tablet is-full-mobile">
+              <div class="publication-video">
+                <video playsinline controls muted loop>
+                  <source src="./static/videos/centred_balance_v2.mp4" type="video/mp4">
+                </video>
+              </div>
+              <b>Balance</b>
+            </div>
+            <div class="column is-half-tablet is-full-mobile">
+              <div class="publication-video">
+                <video playsinline controls muted loop>
+                  <source src="./static/videos/split_ride_v0_0.4ms.mp4" type="video/mp4">
+                </video>
+              </div>
+              <b>First Split-Stance Ride</b>
+            </div>
+            <div class="column is-half-tablet is-full-mobile">
+              <div class="publication-video">
+                <video playsinline controls muted loop>
+                  <source src="./static/videos/split_ride_v7_0.3ms.mp4" type="video/mp4">
+                </video>
+              </div>
+              <b>Straight Ride on Stock Trucks</b>
+            </div>
+            <div class="column is-half-tablet is-full-mobile">
+              <div class="publication-video">
+                <video playsinline controls muted loop>
+                  <source src="./static/videos/split_steer_v2_carve_left_0.3ms.mp4" type="video/mp4">
+                </video>
+              </div>
+              <b>Carving on Stock Trucks</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 has-text-centered">Method</h2>
+          <div class="content has-text-justified">
+            <p>
+              The system consists of a modified skateboard, a riding policy and a mounting policy. The board is a
+              23-inch mini cruiser whose front truck is replaced by a single swivel caster on a 3D-printed adapter,
+              with the stock rear truck kept loose, so that the small lean a 3&nbsp;kg robot can produce is enough to
+              turn it. The riding policy is an MLP trained with PPO on 4,096 parallel environments. Its actor observes
+              20 steps of IMU angular rate, gravity direction, joint positions, previous action and command, while
+              the critic additionally observes the board state during training. The reward is a weighted sum of terms
+              for tracking the commanded board speed and turn rate, keeping the feet on the deck and the board aligned
+              under the stance, and taking full pushing strides, with penalties on slip, torque and jerk. The mounting
+              policy tracks a 15-second reference motion, with its randomisation range widened only while enough
+              episodes end mounted. For sim-to-real transfer, each simulated board draws its own wheel drag, friction,
+              deck height, truck stiffness, motor gains, sensor noise, latency and start placement. The policies are
+              exported to the robot's onboard controller, one per gamepad button: walk up, mount and ride.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 has-text-centered">Results</h2>
+          <div class="table-container">
+            <table class="table is-fullwidth">
+              <thead>
+                <tr>
+                  <th>Test</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Real robot, gamepad control</td>
+                  <td>Rides and steers in both directions on thin carpet tiles and on a polished hard floor</td>
+                </tr>
+                <tr>
+                  <td>Simulation: 16 boards, 20&nbsp;s straight at 0.3&nbsp;m/s</td>
+                  <td>No resets; mean heading change +0.5&deg;</td>
+                </tr>
+                <tr>
+                  <td>Simulation: 20&nbsp;s at half stick</td>
+                  <td>Turns +313&deg; and &minus;316&deg;</td>
+                </tr>
+                <tr>
+                  <td>Mount in simulation, caster trailing</td>
+                  <td>16 of 16</td>
+                </tr>
+                <tr>
+                  <td>Mount with 6&times; wheel drag</td>
+                  <td>16 of 16 with learned corrections; 0 of 16 with reference playback</td>
+                </tr>
+                <tr>
+                  <td>Mount, then ride</td>
+                  <td>13 of 16</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered has-text-centered" id="team">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Team</h2>
+          <div class="columns is-mobile is-multiline is-centered">
+            <div class="column is-3-tablet is-half-mobile team-member">
+              <figure class="image is-128x128 team-photo">
+                <img class="is-rounded" src="./static/images/ethan.jpg" alt="Ethan Lai">
+              </figure>
+              <p class="team-name"><a href="https://ethanlai.com">Ethan Lai</a></p>
+              <p class="team-links">
+                <a href="https://ethanlai.com" aria-label="Ethan Lai's website"><i class="fas fa-globe"></i></a>
+                <a href="https://linkedin.com/in/ethanlai29" aria-label="Ethan Lai on LinkedIn"><i
+                    class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/lai-ethan" aria-label="Ethan Lai on GitHub"><i class="fab fa-github"></i></a>
+              </p>
+            </div>
+            <div class="column is-3-tablet is-half-mobile team-member">
+              <figure class="image is-128x128 team-photo">
+                <span class="team-initials">AM</span>
+              </figure>
+              <p class="team-name"><a href="https://github.com/AlexanderRMT">Alex Magdaleno</a></p>
+              <p class="team-links">
+                <a href="https://github.com/AlexanderRMT" aria-label="Alex Magdaleno on GitHub"><i
+                    class="fab fa-github"></i></a>
+              </p>
+            </div>
+            <div class="column is-3-tablet is-half-mobile team-member">
+              <figure class="image is-128x128 team-photo">
+                <span class="team-initials">NL</span>
+              </figure>
+              <p class="team-name"><a href="https://github.com/Donglomur">Nicholas Lu</a></p>
+              <p class="team-links">
+                <a href="https://github.com/Donglomur" aria-label="Nicholas Lu on GitHub"><i
+                    class="fab fa-github"></i></a>
+              </p>
+            </div>
+            <div class="column is-3-tablet is-half-mobile team-member">
+              <figure class="image is-128x128 team-photo">
+                <span class="team-initials">CY</span>
+              </figure>
+              <p class="team-name">Cami Yen</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Acknowledgment</h2>
+          <div class="content has-text-justified" style="margin-top: 1rem;">
+            <p>
+              The authors would like to thank the Stanford CS 123 teaching staff for the robots, the course software
+              and helpful discussions. The simulation builds on the course's fork of
+              <a href="https://github.com/mujocolab/mjlab">mjlab</a> and
+              <a href="https://github.com/google-deepmind/mujoco_warp">MuJoCo Warp</a>. The skateboard model follows the
+              structure described in HUSKY (<a href="https://arxiv.org/abs/2602.03205">Han et al.</a>); no code from
+              that work is used.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="footer">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            Website template by <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
 </body>
+
 </html>

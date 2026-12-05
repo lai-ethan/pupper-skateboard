@@ -1,6 +1,6 @@
 # Pupper on a Skateboard
 
-Project page for our Stanford CS 123 final project (Team 9, Fall 2026).
+Project page for our Stanford CS 123 final project.
 
 Live site: https://lai-ethan.github.io/pupper-skateboard/
 
